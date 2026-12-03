@@ -5,23 +5,16 @@
     "services": "Services",
     "contact": "Contact"
   },
-  "body": {
-    "toProjects": "More Projects",
-    "toContact": "Contact Me Here",
-    "contactText": "Feel free to reach out if you have any questions or would like to collaborate!"
-  },
   "projects": [
     {
       "title": "Arosa Classic Car 2026",
-      "description": "A cinematic motorsport film capturing the raw energy and heritage of classic racing cars at Arosa Classic Car event. Combining dynamic tracking shots, tight details, and sweeping environmental frames, the film brings together the speed, character, and atmosphere of the event while showcasing the dramatic alpine setting.",
-      "videoSrc": "https://media.resh.video/arosa_classic_car_26.mov",
-      "left": true
+      "category": "Motorsport · Event",
+      "videoSrc": "https://media.resh.video/arosa_classic_car_26.mov"
     },
     {
       "title": "Motorcycle Action",
-      "description": "Action-packed motorcycle edit combining cinematic visuals with intense action shots. Set to a high-energy soundtrack, the edit features a dynamic mix of close-ups, wide shots, tracking shots, and dramatic low-angle footage. The motorcycle tears through the forest, showcasing the rider’s skill, speed, and the raw power of the bike. Misty forests and flying dirt add to the adrenaline-filled, immersive feel of the edit.",
-      "videoSrc": "https://media.resh.video/motocross.mp4",
-      "left": false
+      "category": "Action · Motocross",
+      "videoSrc": "https://media.resh.video/motocross.mp4"
     }
   ],
   "about": {
@@ -87,5 +80,12 @@
     "emailSubject": "Contact Request",
     "privacyNotice": "Privacy Notice",
     "legalNotice": "Legal Notice"
+  },
+  "home": {
+    "tagline": "Sports, action & event videography — Zurich, Switzerland.",
+    "selected": "Selected work",
+    "viewAll": "All projects",
+    "cta": "Have a project in mind?",
+    "ctaButton": "Get in touch"
   }
 }

@@ -4,14 +4,14 @@ export default function PrivacyNotice() {
   const { t } = useTranslation()
 
   return (
-    <div className="flex w-full max-w-3xl flex-col items-center justify-center gap-8 text-justify">
-      <div className="text-center">
-        <p className="text-4xl font-bold">{t("footer.privacyNotice")}</p>
-        <p className="text-sm text-gray-400">
+    <div className="flex w-full max-w-3xl flex-col gap-8">
+      <div>
+        <h1 className="mb-1 text-3xl font-semibold tracking-tight sm:text-4xl">{t("footer.privacyNotice")}</h1>
+        <p className="text-sm text-muted-foreground">
           This privacy notice is only available in german
         </p>
       </div>
-      <ul className="flex flex-col gap-2 self-start text-xl text-gray-300">
+      <ul className="flex flex-col gap-2 self-start text-base leading-7 text-muted-foreground">
         <li>
           <strong>Verantwortlicher</strong>
         </li>
@@ -21,7 +21,7 @@ export default function PrivacyNotice() {
           contact@resh.video
         </li>
       </ul>
-      <ul className="flex flex-col gap-2 self-start text-xl text-gray-300">
+      <ul className="flex flex-col gap-2 self-start text-base leading-7 text-muted-foreground">
         <li>
           <strong>Bearbeitete Daten</strong>
         </li>
@@ -45,7 +45,7 @@ export default function PrivacyNotice() {
           werden nicht an Dritte weitergegeben.
         </li>
       </ul>
-      <ul className="flex flex-col gap-2 self-start text-xl text-gray-300">
+      <ul className="flex flex-col gap-2 self-start text-base leading-7 text-muted-foreground">
         <li>
           <strong>Website Hosting</strong>
         </li>
@@ -69,7 +69,7 @@ export default function PrivacyNotice() {
           Sie in der Datenschutzerklärung von Vercel.
         </li>
       </ul>
-      <ul className="flex flex-col gap-2 self-start text-xl text-gray-300">
+      <ul className="flex flex-col gap-2 self-start text-base leading-7 text-muted-foreground">
         <li>
           <strong>Deine Rechte</strong>
         </li>

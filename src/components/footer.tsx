@@ -1,56 +1,39 @@
-import { Button } from "@/components/ui/button.tsx"
-import {
-  IconBrandInstagram,
-  IconBrandTiktok,
-  IconBrandYoutube,
-} from "@tabler/icons-react"
+import { IconBrandInstagram, IconBrandTiktok, IconBrandYoutube } from "@tabler/icons-react"
 import { useTranslation } from "react-i18next"
-import { useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
+
+const socials = [
+  { href: "https://www.instagram.com/resh.video", label: "Instagram", Icon: IconBrandInstagram },
+  { href: "https://www.tiktok.com/@resh.video", label: "TikTok", Icon: IconBrandTiktok },
+  { href: "https://www.youtube.com/@reloashed9000", label: "YouTube", Icon: IconBrandYoutube },
+]
 
 export default function Footer() {
-  const navigate = useNavigate()
   const { t } = useTranslation()
+  const linkClass = "transition-colors hover:text-foreground"
 
   return (
-    <footer className="flex flex-col items-center gap-3 border-t border-border/70 px-4 py-5 text-center text-sm sm:flex-row sm:justify-between sm:px-6 lg:px-8">
-      <p>resh.video</p>
-      <div className="flex flex-wrap items-center justify-center gap-1">
-        <Button className="h-9" variant="ghost" onClick={() => window.open("https://www.instagram.com/resh.video", "_blank")}>
-          <IconBrandInstagram /> Instagram
-        </Button>
-        <Button className="h-9" variant="ghost" onClick={() => window.open("https://www.tiktok.com/@resh.video", "_blank")}>
-          <IconBrandTiktok /> TikTok
-        </Button>
-        <Button className="h-9" variant="ghost" onClick={() => window.open("https://www.youtube.com/@reloashed9000", "_blank")}>
-          <IconBrandYoutube /> YouTube
-        </Button>
-        <Button
-          className="h-9"
-          variant="ghost"
-          onClick={() => {
-            window.location.href = `mailto:contact@resh.video?subject=${encodeURIComponent(
-              t("footer.mailSubject")
-            )}`
-          }}
-        >
-          contact@resh.video
-        </Button>
-        <Button
-          className="h-9"
-          variant="ghost"
-          onClick={() => navigate("/privacy")}
-        >
-          {t("footer.privacyNotice")}
-        </Button>
-        <Button
-          className="h-9"
-          variant="ghost"
-          onClick={() => navigate("/legal")}
-        >
-          {t("footer.legalNotice")}
-        </Button>
+    <footer className="border-t border-border/60">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex items-center gap-4">
+          {socials.map(({ href, label, Icon }) => (
+            <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className={linkClass}>
+              <Icon className="size-5" />
+            </a>
+          ))}
+          <a
+            href={`mailto:contact@resh.video?subject=${encodeURIComponent(t("footer.emailSubject"))}`}
+            className={linkClass}
+          >
+            contact@resh.video
+          </a>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <Link to="/privacy" className={linkClass}>{t("footer.privacyNotice")}</Link>
+          <Link to="/legal" className={linkClass}>{t("footer.legalNotice")}</Link>
+          <span>&copy; {new Date().getFullYear()} resh.video</span>
+        </div>
       </div>
-      <p>&copy; {new Date().getFullYear()} resh.video. All rights reserved.</p>
     </footer>
   )
 }

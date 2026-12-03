@@ -1,22 +1,29 @@
 import { useTranslation } from "react-i18next"
+import PageTitle from "@/components/page-title.tsx"
+
+export type Service = { label: string; description: string }
+
+export function ServiceList({ services }: { services: Service[] }) {
+  return (
+    <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
+      {services.map((service) => (
+        <li key={service.label} className="bg-background p-5">
+          <p className="font-medium">{service.label}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{service.description}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export default function Services() {
   const { t } = useTranslation()
-  const services = t("services", { returnObjects: true }) as { label: string, description: string }[]
+  const services = t("services", { returnObjects: true }) as Service[]
 
-  return(
-    <div className="flex w-full flex-col items-center justify-center">
-      <p className="text-4xl font-bold">{t("header.services")}</p>
-        <div className="m-6 grid w-full max-w-4xl grid-cols-1 gap-6 text-lg text-muted-foreground sm:grid-cols-2">
-          {
-            services.map((service: { label: string, description: string }, index: number) => (
-              <div key={index}>
-                <p className="font-bold">{service.label}</p>
-                <p>{service.description}</p>
-              </div>
-            ))
-          }
-        </div>
-    </div>
+  return (
+    <section>
+      <PageTitle>{t("header.services")}</PageTitle>
+      <ServiceList services={services} />
+    </section>
   )
 }

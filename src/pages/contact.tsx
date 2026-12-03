@@ -7,6 +7,7 @@ import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import PageTitle from "@/components/page-title.tsx"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
 type FormStatus = "idle" | "sending" | "sent" | "error"
@@ -63,9 +64,9 @@ export default function Contact() {
   const items = t("contact.items", { returnObjects: true }) as { label: string, value: string }[]
 
   return (
-    <div className="w-full flex flex-col justify-center items-center">
-      <p className="text-4xl font-bold mb-6">{t("header.contact")}</p>
-      <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-6">
+    <section>
+      <PageTitle>{t("header.contact")}</PageTitle>
+      <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-4">
         <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
           <label htmlFor="website">Website</label>
           <input id="website" name="website" tabIndex={-1} autoComplete="off" />
@@ -155,6 +156,6 @@ export default function Contact() {
         {status === "sent" && <p role="status" className="text-sm text-emerald-600">{t("contact.sendSuccess")}</p>}
         {status === "error" && <p role="alert" className="text-sm text-destructive">{t("contact.sendError")}</p>}
       </form>
-    </div>
+    </section>
   )
 }
